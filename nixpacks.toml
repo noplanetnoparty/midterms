@@ -1,0 +1,24 @@
+[phases.setup]
+nixPkgs = ['php83', 'nodejs_20']
+
+[phases.install]
+cmds = [
+    'composer install --no-dev --optimize-autoloader',
+    'npm ci',
+    'npm run build'
+]
+
+[phases.build]
+cmds = [
+    'mkdir -p database',
+    'touch database/database.sqlite',
+    'php artisan migrate --force',
+    'php artisan db:seed --class=StateSeeder --force',
+    'php artisan db:seed --class=Real2024CandidatesSeeder --force',
+    'php artisan config:cache',
+    'php artisan route:cache',
+    'php artisan view:cache'
+]
+
+[start]
+cmd = 'php artisan serve --host=0.0.0.0 --port=$PORT'

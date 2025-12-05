@@ -1,59 +1,213 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 2024 Election Tracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive web application for tracking 2024 U.S. election candidates with real-time news aggregation and interactive geographic visualization.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel)
+![Vue.js](https://img.shields.io/badge/Vue.js-3-4FC08D?style=flat-square&logo=vue.js)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🗳️ Candidate Tracking
+- **36 real 2024 candidates** from Senate and House races
+- Search and filter by name, state, party, and office
+- Detailed candidate profiles with party affiliation and incumbency status
+- District-level tracking for House races
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 📰 News Aggregation
+- **3,300+ articles** automatically aggregated from multiple sources
+- Google News RSS feeds
+- Reddit political discussions (r/politics, r/conservative, etc.)
+- Real-time article fetching with scheduled updates
+- Article filtering by date and source
 
-## Learning Laravel
+### 🗺️ Interactive Map
+- **Leaflet.js-powered** U.S. map with real geographic data
+- Click states to filter candidates
+- Zoom into states to view county boundaries
+- Real GeoJSON county data from U.S. Census Bureau
+- Hover effects and interactive county selection
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 👨‍💼 Admin Dashboard
+- One-click data synchronization
+- FEC candidate data import
+- Article aggregation controls
+- System statistics and analytics
+- Recent activity monitoring
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech Stack
 
-## Laravel Sponsors
+- **Backend:** Laravel 12 (PHP 8.2+)
+- **Frontend:** Vue 3 + Inertia.js
+- **Styling:** Tailwind CSS 4
+- **Database:** SQLite
+- **Maps:** Leaflet.js with GeoJSON
+- **Authentication:** Laravel Breeze
+- **Build Tool:** Vite
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Quick Start
 
-### Premium Partners
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- Node.js 20+ & npm
+- SQLite
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd midterms
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Set up environment:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. **Configure database:**
+   ```bash
+   touch database/database.sqlite
+   php artisan migrate
+   ```
+
+5. **Seed data:**
+   ```bash
+   php artisan db:seed --class=StateSeeder
+   php artisan db:seed --class=Real2024CandidatesSeeder
+   ```
+
+6. **Fetch articles (optional):**
+   ```bash
+   php artisan articles:fetch
+   ```
+
+7. **Build assets and start server:**
+   ```bash
+   npm run build
+   composer dev
+   ```
+
+8. **Visit:** http://localhost:8000
+
+## Development
+
+### Start development server:
+```bash
+# Terminal 1: Laravel server
+composer dev
+
+# Terminal 2: Vite dev server
+npm run dev
+```
+
+### Available Commands:
+
+```bash
+# Sync FEC candidate data
+php artisan fec:sync
+
+# Fetch articles for all candidates
+php artisan articles:fetch
+
+# Seed states
+php artisan db:seed --class=StateSeeder
+
+# Seed 2024 candidates
+php artisan db:seed --class=Real2024CandidatesSeeder
+```
+
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions.
+
+### Quick Deploy to Railway:
+
+1. Push to GitHub
+2. Sign up at [railway.app](https://railway.app)
+3. Deploy from GitHub
+4. Set environment variables
+5. Done! 🚀
+
+## Project Structure
+
+```
+├── app/
+│   ├── Console/Commands/      # Artisan commands
+│   ├── Http/Controllers/      # Controllers
+│   ├── Models/                # Eloquent models
+│   └── Services/              # Business logic
+│       ├── ArticleAggregator.php
+│       ├── FecDataImporter.php
+│       └── ArticleSources/
+├── database/
+│   ├── migrations/            # Database migrations
+│   └── seeders/               # Data seeders
+├── resources/
+│   ├── js/
+│   │   ├── Components/        # Vue components
+│   │   ├── Layouts/           # Page layouts
+│   │   └── Pages/             # Inertia pages
+│   └── css/                   # Stylesheets
+├── routes/
+│   ├── web.php                # Web routes
+│   └── auth.php               # Auth routes
+└── CLAUDE.md                  # Development guide
+```
+
+## Data Sources
+
+- **FEC (Federal Election Commission):** Candidate financial data
+- **Google News RSS:** News articles
+- **Reddit RSS:** Political discussions
+- **U.S. Census Bureau:** Geographic boundaries (GeoJSON)
+
+## Scheduled Tasks
+
+The application runs automated tasks:
+
+- **Hourly:** Article fetching (`articles:fetch`)
+- **Daily:** FEC data sync (`fec:sync`)
+
+Set up in production with:
+```bash
+* * * * * cd /path-to-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+## Real 2024 Data
+
+The app includes **real candidates** from the 2024 elections:
+
+### Senate Races (10 states)
+- California: Adam Schiff (D) vs Steve Garvey (R)
+- Texas: Ted Cruz (R) vs Colin Allred (D)
+- Arizona: Ruben Gallego (D) vs Kari Lake (R)
+- Pennsylvania: Bob Casey (D) vs Dave McCormick (R)
+- And more...
+
+### House Races (15 districts)
+- CA-11: Nancy Pelosi (D)
+- NY-14: Alexandria Ocasio-Cortez (D)
+- FL-1: Matt Gaetz (R)
+- GA-14: Marjorie Taylor Greene (R)
+- And more...
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+This is an educational project. Feel free to fork and modify!
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Open source - use as you wish!
+
+## Credits
+
+Built with Laravel, Vue, and modern web technologies.

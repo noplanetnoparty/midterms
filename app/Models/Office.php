@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Office extends Model
+{
+    protected $fillable = [
+        'name',
+        'level',
+        'branch',
+        'chamber',
+        'description',
+    ];
+
+    public function elections(): HasMany
+    {
+        return $this->hasMany(Election::class);
+    }
+}
